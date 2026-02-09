@@ -1,35 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
+import StartPage from "./pages/StartPage";
+import ExamPage from "./pages/ExamPage";
+import ReviewPage from "./pages/ReviewPage";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [screen, setScreen] = useState("start"); // start | exam | review
+  const [answers, setAnswers] = useState({});
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+  const handleStart = () => setScreen("exam");
+  const handleEnd = (finalAnswers) => {
+    setAnswers(finalAnswers);
+    setScreen("review");
+  };
+
+  if (screen === "start") {
+    return <StartPage onStart={handleStart} />;
+  }
+
+  if (screen === "exam") {
+    return <ExamPage onEnd={handleEnd} />;
+  }
+
+  if (screen === "review") {
+    return <ReviewPage answers={answers} />;
+  }
+
+  return null;
 }
-
-export default App
